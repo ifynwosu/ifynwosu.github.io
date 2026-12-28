@@ -13,6 +13,9 @@
   <meta property="og:title" content="Ifeanyi Nwosu, Ph.D. · Computational Biologist & Bioinformatician">
   <meta property="og:description" content="Making sense of complex transcriptomic data, developing scalable RNA-Seq SNP discovery pipelines, and training machine learning architectures for genomics.">
   <meta property="og:url" content="https://ifynwosu.github.io/">
+  <meta property="og:image" content="https://ifynwosu.github.io/assets/img/Ify_Banner.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ifynwosu.github.io/assets/img/Ify_Banner.jpeg">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,7 +163,22 @@
 
     /* Hero Section */
     .hero {
-      padding: 80px 0 60px 0;
+      padding: 40px 0 60px 0;
+    }
+    .hero-banner-wrapper {
+      margin-bottom: 28px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.4);
+      background: var(--surface);
+    }
+    .hero-banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      aspect-ratio: 4 / 1;
+      object-fit: cover;
     }
     .hero-pill {
       display: inline-flex;
@@ -478,6 +496,9 @@
   <!-- Hero Section -->
   <main class="container">
     <div class="hero">
+      <div class="hero-banner-wrapper">
+        <img src="assets/img/Ify_Banner.jpeg" alt="Ifeanyi Nwosu, Ph.D. - Bioinformatics, Integrative Omics, Machine Learning" class="hero-banner-img">
+      </div>
       <div class="hero-pill">
         ⚡ Bioinformatics Research Scientist & Pipeline Architect
       </div>
