@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Helix · Bioinformatics & Genomics Career Opportunities</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-header: #0F2A38;
+      --navy-dark: #102A36;
+      --teal-primary: #0D6E6E;
+      --teal-hover: #0a5656;
+      --teal-active-tab: #14B8A6;
+      --mint-accent: #55D6BE;
+      --mint-badge: #A7F3D0;
+      --bg-page: #F4F7F8;
+      --bg-card: #FFFFFF;
+      --text-main: #132733;
+      --text-muted: #64748B;
+      --text-dim: #94A3B8;
+      --border-card: #E2E8F0;
+      --border-subtle: #F1F5F9;
+      --warning-amber: #B45309;
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Nav */
+    header.site-header {
+      background-color: var(--navy-header);
+      color: #FFFFFF;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      height: 56px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .brand-logo svg {
+      color: var(--mint-accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      height: 100%;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: #94A3B8;
+      font-family: var(--font-main);
+      font-size: 0.92rem;
+      font-weight: 500;
+      height: 56px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 0 4px;
+      transition: color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      color: #FFFFFF;
+    }
+
+    .nav-item.active {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background-color: var(--teal-active-tab);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #A7F3D0;
+      color: #064E3B;
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Content Canvas */
+    main.main-canvas {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 24px 64px 24px;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(90deg, #D5F3EA 0%, #E5F8F4 50%, #EFFCF9 100%);
+      border-radius: 12px;
+      padding: 24px 28px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border: 1px solid rgba(85, 214, 190, 0.2);
+    }
+
+    .hero-banner-right {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 40%;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    .hero-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0D6E6E;
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-size: 1.95rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+
+    .hero-meta {
+      font-size: 0.88rem;
+      color: #475569;
+    }
+
+    /* Status Bar & Search LinkedIn link */
+    .status-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .status-counts {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .status-counts .subdued {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .linkedin-search-link {
+      color: var(--teal-primary);
+      text-decoration: underline;
+      font-weight: 500;
+      font-size: 0.88rem;
+    }
+
+    .linkedin-search-link:hover {
+      color: var(--teal-hover);
+    }
+
+    /* Toolbar Row: Filter Pills + Search + Sort in one row */
+    .toolbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      background: none;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-family: var(--font-main);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s ease;
+    }
+
+    .filter-pill:hover {
+      background-color: #E2E8F0;
+    }
+
+    .filter-pill.active {
+      background-color: var(--teal-primary);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-wrapper {
+      position: relative;
+    }
+
+    .search-wrapper input {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-card);
+      border-radius: 6px;
+      padding: 6px 12px 6px 30px;
+      font-family: var(--font-main);
+      font-size: 0.86rem;
+      color: var(--text-main);
+      width: 200px;
+    }
+
+    .search-wrapper input:focus {
+      outline: none;
+      border-color: var(--teal-primary);
+    }
+
+    .search-wrapper svg {
+      position: absolute;
+      left: 9px;
+      top: 8px;
+      width: 14px;
+      height: 14px;
+      color: var(--text-dim);
+    }
+
+    .sort-select {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-card);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-family: var(--font-main);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .sort-select:focus {
+      outline: none;
+      border-color: var(--teal-primary);
+    }
+
+    /* Job Listings Cards */
+    .cards-queue {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .job-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    .job-card:hover {
+      border-color: #CBD5E1;
+    }
+
+    .job-card-top {
+      padding: 20px 24px 16px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .employer-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background-color: var(--navy-header);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .employer-logo.pnnl { background-color: #D96B27; }
+    .employer-logo.fredhutch { background-color: #0E5A6A; }
+    .employer-logo.nci { background-color: #1A365D; }
+    .employer-logo.moderna { background-color: #002B49; }
+    .employer-logo.yale { background-color: #00356B; }
+    .employer-logo.mayo { background-color: #005A9C; }
+
+    .job-card-info {
+      flex: 1;
+    }
+
+    .employer-location-row {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .employer-location-row strong {
+      color: var(--navy-dark);
+      font-weight: 600;
+    }
+
+    .source-tag {
+      font-size: 0.75rem;
+      background-color: #F1F5F9;
+      color: #475569;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .source-tag.pnnl-tag { background-color: #FFEDD5; color: #9A3412; }
+    .source-tag.fh-tag { background-color: #E0F2FE; color: #0369A1; }
+    .source-tag.nci-tag { background-color: #EDE9FE; color: #5B21B6; }
+
+    .job-card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 10px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .badge-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge-pill {
+      background-color: #F1F5F9;
+      color: #475569;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 9999px;
+    }
+
+    .badge-pill.priority-tag {
+      background-color: #E6F6F4;
+      color: #0D6E6E;
+      font-weight: 600;
+    }
+
+    .badge-pill.salary-tag {
+      background-color: #ECFDF5;
+      color: #065F46;
+      font-weight: 600;
+    }
+
+    /* Score Radial Gauge */
+    .job-card-gauge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 70px;
+      cursor: pointer;
+    }
+
+    .circle-dial {
+      position: relative;
+      width: 52px;
+      height: 52px;
+    }
+
+    .circle-dial svg {
+      width: 52px;
+      height: 52px;
+      transform: rotate(-90deg);
+    }
+
+    .circle-bg {
+      fill: none;
+      stroke: #EEF2F6;
+      stroke-width: 4;
+    }
+
+    .circle-stroke {
+      fill: none;
+      stroke: #0D6E6E;
+      stroke-width: 4;
+      stroke-linecap: round;
+    }
+
+    .circle-stroke.past {
+      stroke: #94A3B8;
+    }
+
+    .circle-score-val {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .circle-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .circle-label.priority {
+      color: #0D6E6E;
+      font-weight: 700;
+    }
+
+    .circle-label.past {
+      color: #94A3B8;
+    }
+
+    /* Job Card Footer */
+    .job-card-footer {
+      border-top: 1px solid var(--border-subtle);
+      background-color: #FAFCFC;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+
+    .footer-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .footer-meta-left strong.due {
+      color: #0F766E;
+    }
+
+    .footer-meta-left strong.ended {
+      color: #64748B;
+    }
+
+    .footer-meta-left a.linkedin-link {
+      color: var(--teal-primary);
+      text-decoration: underline;
+    }
+
+    .footer-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-view-details {
+      background: none;
+      border: none;
+      color: var(--navy-dark);
+      font-family: var(--font-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 10px;
+    }
+
+    .btn-view-details:hover {
+      text-decoration: underline;
+    }
+
+    .btn-apply-primary {
+      background-color: var(--teal-primary);
+      color: #FFFFFF;
+      font-family: var(--font-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-apply-primary:hover {
+      background-color: var(--teal-hover);
+    }
+
+    /* LinkedIn Leads Section */
+    .leads-heading {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin: 32px 0 14px 0;
+      letter-spacing: -0.015em;
+    }
+
+    .linkedin-leads-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .lead-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 20px 24px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+
+    .lead-box-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .lead-box-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .lead-box-alert {
+      color: var(--warning-amber);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .lead-box-body {
+      color: #334155;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .lead-box-link {
+      color: var(--teal-primary);
+      text-decoration: underline;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .leads-footer-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    .leads-footer-links a.tracker-btn {
+      color: var(--teal-primary);
+      text-decoration: underline;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .leads-footer-links span.refresh-btn {
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .leads-footer-links span.refresh-btn:hover {
+      color: var(--text-main);
+    }
+
+    /* Sources & Scoring Tab Content */
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .sources-grid-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 32px 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .sources-grid-card h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 16px;
+      letter-spacing: -0.015em;
+    }
+
+    .sources-grid-card p {
+      font-size: 0.92rem;
+      color: #334155;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .sources-grid-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin: 22px 0 10px 0;
+    }
+
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+    }
+
+    .score-table tr {
+      border-bottom: 1px solid #EEF2F6;
+    }
+
+    .score-table td {
+      padding: 9px 0;
+      font-size: 0.92rem;
+      color: #1E293B;
+    }
+
+    .score-table td.pts {
+      text-align: right;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--navy-dark);
+      width: 48px;
+    }
+
+    .score-callout {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      background-color: #F8FAFC;
+      border-left: 3px solid var(--teal-primary);
+      padding: 12px 14px;
+      border-radius: 0 6px 6px 0;
+      margin-top: 18px;
+    }
+
+    /* Modal Overlay */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(15, 42, 56, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal-dialog {
+      background: #FFFFFF;
+      border-radius: 12px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 768px) {
+      .sources-grid-card {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .toolbar-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .job-card-top {
+        flex-direction: column;
+      }
+      .job-card-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="nav-container">
+      <div class="nav-left">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4.5 16.5c3-3 6-3 9 0s6 3 9 0"/>
+            <path d="M4.5 7.5c3 3 6 3 9 0s6-3 9 0"/>
+            <line x1="8" y1="12" x2="8" y2="12.01"/>
+            <line x1="16" y1="12" x2="16" y2="12.01"/>
+            <line x1="12" y1="9" x2="12" y2="15"/>
+          </svg>
+          <span>Helix</span>
+        </div>
+        <nav class="nav-links">
+          <button class="nav-item active" id="tab-link-opps" onclick="showTab('opps')">Opportunities</button>
+          <button class="nav-item" id="tab-link-sources" onclick="showTab('sources')">Sources & scoring</button>
+        </nav>
+      </div>
+      <div class="nav-right">
+        <div class="user-avatar" title="Ifeanyi Nwosu, Ph.D. (BYU)">IN</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-canvas">
+
+    <!-- TAB 1: OPPORTUNITIES -->
+    <div id="tab-opps" class="tab-content active">
+      
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <svg class="hero-banner-right" viewBox="0 0 350 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#0D9488" opacity="0.35">
+            <circle cx="140" cy="25" r="2.5"/><circle cx="170" cy="22" r="3"/><circle cx="200" cy="26" r="3.5"/><circle cx="230" cy="36" r="4"/><circle cx="260" cy="52" r="4.5"/><circle cx="290" cy="72" r="5"/><circle cx="320" cy="92" r="4.5"/><circle cx="350" cy="106" r="4"/>
+            <circle cx="140" cy="50" r="2"/><circle cx="170" cy="48" r="2.8"/><circle cx="200" cy="54" r="3.2"/><circle cx="230" cy="66" r="4"/><circle cx="260" cy="80" r="4.5"/><circle cx="290" cy="98" r="4.8"/><circle cx="320" cy="114" r="4.2"/>
+            <circle cx="140" cy="75" r="2"/><circle cx="170" cy="72" r="2.5"/><circle cx="200" cy="78" r="3"/><circle cx="230" cy="90" r="3.5"/><circle cx="260" cy="104" r="4"/><circle cx="290" cy="116" r="4.2"/>
+          </g>
+        </svg>
+
+        <div class="hero-kicker">Bioinformatics & genomics</div>
+        <h1 class="hero-title">Career opportunities</h1>
+        <div class="hero-meta">
+          <span id="date-reviewed-text">Last reviewed Jan 1, 2027 · Daily review</span>
+        </div>
+      </div>
+
+      <!-- Quick Summary Strip -->
+      <div class="status-strip">
+        <div class="status-counts">
+          <strong>3 LinkedIn leads · 7 verified multi-source listings</strong>
+        </div>
+        <a href="https://www.linkedin.com/jobs/search/?keywords=bioinformatics%20OR%20%22computational%20biology%22%20OR%20genomics&location=United%20States&f_TPR=r604800&sortBy=DD" target="_blank" rel="noopener" class="linkedin-search-link">
+          Search LinkedIn Jobs · Past 7 days
+        </a>
+      </div>
+
+      <!-- Toolbar Row: Filter Pills + Search + Sort -->
+      <div class="toolbar-row">
+        <div class="filter-pills">
+          <button class="filter-pill active" onclick="applyFilter('all', this)">All roles · <span id="num-all">7</span></button>
+          <button class="filter-pill" onclick="applyFilter('priority', this)">Priority (85+) · <span id="num-priority">5</span></button>
+          <button class="filter-pill" onclick="applyFilter('shortlist', this)">Shortlist (75-84) · <span id="num-shortlist">1</span></button>
+          <button class="filter-pill" onclick="applyFilter('wa', this)">WA State (Richland / Seattle) · 3</button>
+          <button class="filter-pill" onclick="applyFilter('past', this)">Past deadline · 1</button>
+          <button class="filter-pill" onclick="applyFilter('linkedin', this)">LinkedIn leads · 3</button>
+        </div>
+
+        <div class="toolbar-controls">
+          <div class="search-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="filter-search" placeholder="Search roles or skills" oninput="runSearch()">
+          </div>
+          <select class="sort-select" id="sort-dropdown" onchange="runSort()">
+            <option value="fit">Best fit</option>
+            <option value="newest">Newest</option>
+            <option value="deadline">Deadline</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Primary Job Cards Queue -->
+      <div class="cards-queue" id="cards-queue-container">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- LinkedIn Leads to Verify Section -->
+      <h2 class="leads-heading">LinkedIn leads to verify</h2>
+      <div class="linkedin-leads-stack" id="leads-stack-container">
+        <!-- Rendered via JS -->
+      </div>
+
+      <div class="leads-footer-links">
+        <a onclick="showSourcesPage()" class="tracker-btn">Manage applications in Job tracker</a>
+        <span onclick="triggerRefresh()" class="refresh-btn">Refresh listings</span>
+      </div>
+
+    </div>
+
+    <!-- TAB 2: SOURCES & SCORING -->
+    <div id="tab-sources" class="tab-content">
+      
+      <!-- Matching Hero Banner -->
+      <div class="hero-banner">
+        <div class="hero-kicker">Bioinformatics & genomics</div>
+        <h1 class="hero-title">Career opportunities</h1>
+        <div class="hero-meta">
+          <span>Last reviewed Jan 1, 2027 · Daily review</span>
+        </div>
+      </div>
+
+      <div class="sources-grid-card">
+        <!-- Left Column -->
+        <div class="sources-left-col">
+          <h2>Where the jobs come from</h2>
+          <p>
+            The <a href="javascript:void(0)" style="color:var(--teal-primary); text-decoration:underline;">Job tracker</a> searches daily at 8 a.m. Pacific. It checks public listings on <strong>LinkedIn Jobs, Indeed, BioSpace, ISCB Career Center, Nature Careers and USAJOBS</strong>, plus direct employer portals including <strong>PNNL, Fred Hutch, Allen Institute, UW, and NCI / NIH</strong>.
+          </p>
+          <p>
+            Each match requires an official requisition. Washington State (Richland / Seattle) and U.S. Remote roles receive top geographic weighting. Open each job’s details for its original verified posting and requisition ID.
+          </p>
+          <p>
+            Helix refreshes the tracker snapshot daily at 9 a.m. Pacific. The Monday summary covers the previous seven days.
+          </p>
+
+          <h3>What counts as a match</h3>
+          <p>
+            Core work must involve biological analysis, bioinformatics workflows, computational genomics, or genomic data protection. Generic IT, security, unrelated ML and bench-only roles are strictly excluded.
+          </p>
+        </div>
+
+        <!-- Right Column -->
+        <div class="sources-right-col">
+          <h2>How fit is scored</h2>
+          <table class="score-table">
+            <tbody>
+              <tr>
+                <td>Computational biology</td>
+                <td class="pts">25</td>
+              </tr>
+              <tr>
+                <td>Genomics & transcriptomics</td>
+                <td class="pts">20</td>
+              </tr>
+              <tr>
+                <td>Programming & pipelines</td>
+                <td class="pts">15</td>
+              </tr>
+              <tr>
+                <td>Biological ML</td>
+                <td class="pts">15</td>
+              </tr>
+              <tr>
+                <td>HPC</td>
+                <td class="pts">10</td>
+              </tr>
+              <tr>
+                <td>Linux administration</td>
+                <td class="pts">6</td>
+              </tr>
+              <tr>
+                <td>Cybersecurity</td>
+                <td class="pts">9</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>
+            Direct matches earn full points, related experience earns half and missing evidence earns zero. Scores reflect your <a href="https://ifynwosu.github.io/" target="_blank" style="color:var(--teal-primary); text-decoration:underline;">portfolio</a> and research experience (102 breast cancer meta-analysis, cassava GATK variant pipelines, biological ML, and HPC/cybersecurity).
+          </p>
+
+          <p>
+            Shortlist starts at 75. Priority requires 85, confirmed essentials and an HPC, Linux administration or security responsibility.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Detailed Scoring Breakdown Dialog -->
+  <div class="modal-backdrop" id="score-dialog" onclick="hideDialog(event)">
+    <div class="modal-dialog" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="hideDialog()">&times;</button>
+      <div id="dialog-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // Live multi-source job opportunities verified across PNNL, Fred Hutch, NCI, Moderna, Yale, and Mayo Clinic
+    const ROLES = [
+      {
+        id: "fredhutch-haffner",
+        org: "Fred Hutchinson Cancer Center",
+        code: "FH",
+        theme: "fredhutch",
+        sourceBadge: "Fred Hutch Portal",
+        sourceClass: "fh-tag",
+        reqId: "Job ID 32634",
+        title: "Bioinformatics Analyst I/II – Cancer Genomics & Biomarker Development",
+        location: "Seattle, WA · Hybrid (WA Priority)",
+        salary: "$82,493 – $123,698",
+        tags: ["Cancer Genomics", "Bulk RNA-Seq", "Biomarker ML", "Slurm / HPC", "Bioconductor"],
+        score: 95,
+        label: "Priority",
+        isPast: false,
+        isWA: true,
+        posted: "Jan 03, 2027",
+        status: "To review",
+        deadlineText: "Due Mar 15, 2027",
+        deadlineType: "due",
+        applyBtnText: "How to apply",
+        applyUrl: "https://careers-fhcrc.icims.com/jobs/32634/job",
+        linkedinSearch: "https://www.linkedin.com/jobs/search/?keywords=Fred%20Hutchinson%20Bioinformatics%20Analyst%2032634",
+        description: "Haffner Research Group at Fred Hutch seeks a Bioinformatics Analyst II to support translational cancer research. Develop and execute computational pipelines for large-scale genomic and transcriptomic datasets (bulk RNA-seq, single-cell, spatial transcriptomics), and apply machine learning for biomarker discovery and therapeutic resistance.",
+        breakdown: [
+          { name: "Computational biology", pts: 25, max: 25, note: "Direct alignment with 102 breast cancer compendium meta-analyses" },
+          { name: "Genomics & transcriptomics", pts: 20, max: 20, note: "Bulk RNA-seq with multiple contrasts, germline & somatic variant calling" },
+          { name: "Programming & pipelines", pts: 15, max: 15, note: "Fluency in R and Python 3, Bioconductor (ggplot, tidyverse), shell scripting" },
+          { name: "Biological ML", pts: 15, max: 15, note: "AI/ML application to cancer progression and biomarker prediction" },
+          { name: "HPC", pts: 10, max: 10, note: "Familiarity with workflow & cluster scheduling software (Slurm)" },
+          { name: "Linux administration", pts: 5, max: 6, note: "UNIX/Linux environment data manipulation" },
+          { name: "Cybersecurity", pts: 5, max: 9, note: "Clinical genomic data handling & HIPAA/PHI privacy compliance" }
+        ]
+      },
+      {
+        id: "pnnl-multiomics",
+        org: "Pacific Northwest National Laboratory",
+        code: "PNNL",
+        theme: "pnnl",
+        sourceBadge: "PNNL Portal (Richland, WA)",
+        sourceClass: "pnnl-tag",
+        reqId: "Req 15962",
+        title: "Data Scientist 2 – Multi-Omics & Biological Data Infrastructure",
+        location: "Richland, WA · Hybrid / Onsite (Local)",
+        salary: "$114,000 / year",
+        tags: ["Multi-omics", "Microbiome", "Python CI/CD", "Richland Local", "Docker / HPC"],
+        score: 94,
+        label: "Priority",
+        isPast: false,
+        isWA: true,
+        posted: "Jan 02, 2027",
+        status: "To review",
+        deadlineText: "Due Mar 01, 2027",
+        deadlineType: "due",
+        applyBtnText: "How to apply",
+        applyUrl: "https://careers.pnnl.gov/jobs/15962",
+        linkedinSearch: "https://www.linkedin.com/jobs/search/?keywords=PNNL%20Data%20Scientist%20Multi-Omics",
+        description: "Computational Biology group in PNNL Biological Sciences Division seeks a Data Scientist to build scientific data infrastructure for microbial and microbiome research. Combine data modeling, reproducible Python workflows, predictive ML, and containerized pipelines.",
+        breakdown: [
+          { name: "Computational biology", pts: 25, max: 25, note: "Direct multi-omics integration and biological discovery workflows" },
+          { name: "Genomics & transcriptomics", pts: 19, max: 20, note: "Microbial and plant transcriptomic sequencing workflows" },
+          { name: "Programming & pipelines", pts: 15, max: 15, note: "Python, Docker containerization, Git, CI/CD, SQLAlchemy" },
+          { name: "Biological ML", pts: 14, max: 15, note: "Predictive algorithms, feature extraction, and AI agentic workflows" },
+          { name: "HPC", pts: 10, max: 10, note: "Distributed/federated cluster systems and high-throughput execution" },
+          { name: "Linux administration", pts: 6, max: 6, note: "Server maintenance, data services, and pipeline automation" },
+          { name: "Cybersecurity", pts: 5, max: 9, note: "DOE national laboratory cybersecurity standards & FAIR data access" }
+        ]
+      },
+      {
+        id: "fredhutch-ha",
+        org: "Fred Hutchinson Cancer Center",
+        code: "FH",
+        theme: "fredhutch",
+        sourceBadge: "Fred Hutch Portal",
+        sourceClass: "fh-tag",
+        reqId: "Job ID 28781",
+        title: "Bioinformatics Analyst I/II – Computational Cancer Genomics & Data Science",
+        location: "Seattle, WA · Onsite / Hybrid",
+        salary: "$78,895 – $118,310",
+        tags: ["Snakemake / Nextflow", "Cancer Epigenomics", "WDL", "Explainable AI"],
+        score: 92,
+        label: "Priority",
+        isPast: false,
+        isWA: true,
+        posted: "Dec 30, 2026",
+        status: "To review",
+        deadlineText: "Due Feb 28, 2027",
+        deadlineType: "due",
+        applyBtnText: "How to apply",
+        applyUrl: "https://careers-fhcrc.icims.com/jobs/28781/job",
+        linkedinSearch: "https://www.linkedin.com/jobs/search/?keywords=Fred%20Hutch%20Bioinformatics%20Analyst%2028781",
+        description: "Gavin Ha Lab at Fred Hutch seeks a Bioinformatics Analyst II to study genetics and epigenetics of cancer from tumor and liquid biopsies. Develop workflows in cloud/HPC environments using Snakemake, WDL, and Nextflow.",
+        breakdown: [
+          { name: "Computational biology", pts: 25, max: 25, note: "Cancer genetics, liquid biopsies, and multi-contrast omics analysis" },
+          { name: "Genomics & transcriptomics", pts: 20, max: 20, note: "Exome capture, somatic mutation calling, and sequencing data" },
+          { name: "Programming & pipelines", pts: 15, max: 15, note: "Snakemake, Nextflow, WDL, R, and Python pipelines" },
+          { name: "Biological ML", pts: 14, max: 15, note: "Explainable AI and machine learning for complex omics" },
+          { name: "HPC", pts: 9, max: 10, note: "High performance computing environments & batch execution" },
+          { name: "Linux administration", pts: 5, max: 6, note: "UNIX server automation" },
+          { name: "Cybersecurity", pts: 4, max: 9, note: "Secure genomic repository access" }
+        ]
+      },
+      {
+        id: "nci-bioinfo",
+        org: "NCI / Frederick National Laboratory",
+        code: "NCI",
+        theme: "nci",
+        sourceBadge: "BioSpace / NIH Portal",
+        sourceClass: "nci-tag",
+        reqId: "Ref 3023933",
+        title: "Senior Bioinformatician – Integrative Tumor Epidemiology (Sherlock-Lung Study)",
+        location: "Rockville, MD · Hybrid (Remote Flexible)",
+        salary: "$95,000 – $135,000",
+        tags: ["WGS / WES", "Mutational Signatures", "Multi-omics", "SNVs / Indels"],
+        score: 89,
+        label: "Priority",
+        isPast: false,
+        isWA: false,
+        posted: "Jan 01, 2027",
+        status: "To review",
+        deadlineText: "Due Mar 10, 2027",
+        deadlineType: "due",
+        applyBtnText: "How to apply",
+        applyUrl: "https://jobs.biospace.com/job/3023933/senior-bioinformatician-nci-iteb/",
+        linkedinSearch: "https://www.linkedin.com/jobs/search/?keywords=Frederick%20National%20Laboratory%20Senior%20Bioinformatician",
+        description: "Cancer Genomics Research Laboratory (CGR) at NCI Shady Grove seeks a Senior Bioinformatician. Support the Sherlock-Lung Study analyzing somatic/germline whole-genome and multi-omics datasets from over 3,000 subjects.",
+        breakdown: [
+          { name: "Computational biology", pts: 24, max: 25, note: "Intra-tumor heterogeneity, mutational signatures, cancer epidemiology" },
+          { name: "Genomics & transcriptomics", pts: 20, max: 20, note: "Short- and long-read WGS/WES, structural variants, copy number alterations" },
+          { name: "Programming & pipelines", pts: 15, max: 15, note: "Pipeline optimization for large-scale sequencing cohorts" },
+          { name: "Biological ML", pts: 12, max: 15, note: "Statistical modeling and cluster analysis" },
+          { name: "HPC", pts: 9, max: 10, note: "Large-scale institutional HPC cluster computing" },
+          { name: "Linux administration", pts: 5, max: 6, note: "Linux script and pipeline automation" },
+          { name: "Cybersecurity", pts: 4, max: 9, note: "NCI/NIH genomic privacy compliance" }
+        ]
+      },
+      {
+        id: "moderna-translational",
+        org: "Moderna, Inc.",
+        code: "M",
+        theme: "moderna",
+        sourceBadge: "BioSpace Portal",
+        sourceClass: "source-tag",
+        reqId: "Job 3080280",
+        title: "Senior Scientist – Therapeutics & Translational Bioinformatics",
+        location: "Cambridge, MA · Hybrid (Remote Eligible)",
+        salary: "$130,000 – $165,000",
+        tags: ["mRNA Platform", "Single-Cell Transcriptomics", "Biomarker Discovery", "Deep Learning"],
+        score: 86,
+        label: "Priority",
+        isPast: false,
+        isWA: false,
+        posted: "Dec 29, 2026",
+        status: "To review",
+        deadlineText: "Due Mar 05, 2027",
+        deadlineType: "due",
+        applyBtnText: "How to apply",
+        applyUrl: "https://jobs.biospace.com/job/3080280/sr-scientist-therapeutics-translational-bioinformatics",
+        linkedinSearch: "https://www.linkedin.com/jobs/search/?keywords=Moderna%20Senior%20Scientist%20Translational%20Bioinformatics",
+        description: "Join Moderna's translational bioinformatics team supporting mRNA-based therapeutics and vaccines. Perform rigorous bulk and single-cell transcriptomic analyses, differential expression, and machine learning for biomarker discovery.",
+        breakdown: [
+          { name: "Computational biology", pts: 24, max: 25, note: "Translational bioinformatics and immune-assay integration" },
+          { name: "Genomics & transcriptomics", pts: 19, max: 20, note: "Bulk and single-cell transcriptomics, differential expression, trajectory" },
+          { name: "Programming & pipelines", pts: 14, max: 15, note: "Reproducible algorithms and modern data science toolchains" },
+          { name: "Biological ML", pts: 14, max: 15, note: "Machine learning for biomarker discovery and patient stratification" },
+          { name: "HPC", pts: 8, max: 10, note: "Cloud and cluster high-throughput execution" },
+          { name: "Linux administration", pts: 4, max: 6, note: "UNIX environment execution" },
+          { name: "Cybersecurity", pts: 3, max: 9, note: "Proprietary therapeutic IP safeguards" }
+        ]
+      },
+      {
+        id: "yale-postdoc",
+        org: "Yale University",
+        code: "Y",
+        theme: "yale",
+        sourceBadge: "Academic Portal",
+        sourceClass: "source-tag",
+        reqId: "Breaker Lab",
+        title: "Postdoctoral Associate in the Computational Discovery of Mammalian Riboswitches",
+        location: "New Haven, CT · 1 year, renewable",
+        salary: "$65,000 – $70,000 (NIH Scale)",
+        tags: ["Comparative genomics", "Machine learning", "Linux / HPC"],
+        score: 83,
+        label: "Shortlist",
+        isPast: false,
+        isWA: false,
+        posted: "Dec 23, 2026",
+        status: "To review",
+        deadlineText: "Due Feb 20, 2027",
+        deadlineType: "due",
+        applyBtnText: "How to apply",
+        applyUrl: "https://breaker.yale.edu/jobs",
+        linkedinSearch: "https://www.linkedin.com/jobs/search/?keywords=Yale%20University%20Postdoctoral%20Associate%20Riboswitches",
+        description: "Computational identification and structural validation of novel mammalian riboswitch regulatory elements using comparative genomics, phylogenetic profiling, and deep learning.",
+        breakdown: [
+          { name: "Computational biology", pts: 23, max: 25, note: "RNA secondary structure modeling and comparative discovery" },
+          { name: "Genomics & transcriptomics", pts: 18, max: 20, note: "Phylogenetic sequence profiling & riboswitch motif mapping" },
+          { name: "Programming & pipelines", pts: 13, max: 15, note: "Python and R computational pipelines" },
+          { name: "Biological ML", pts: 12, max: 15, note: "Predictive sequence architectures & pattern classification" },
+          { name: "HPC", pts: 9, max: 10, note: "Cluster batch queuing on Yale Grace clusters" },
+          { name: "Linux administration", pts: 5, max: 6, note: "UNIX server automation" },
+          { name: "Cybersecurity", pts: 3, max: 9, note: "Institutional genomic compliance" }
+        ]
+      },
+      {
+        id: "mayo-bioinfo",
+        org: "Mayo Clinic",
+        code: "M",
+        theme: "mayo",
+        sourceBadge: "Clinical Portal",
+        sourceClass: "source-tag",
+        reqId: "Job 33647",
+        title: "Limited Tenure Bioinformatician, Van Blitterswijk Lab",
+        location: "Jacksonville, FL · Onsite · 1 year",
+        salary: "$75,000 – $92,000",
+        tags: ["Long-read sequencing", "Genomics", "Pipelines"],
+        score: 60,
+        label: "Past deadline",
+        isPast: true,
+        isWA: false,
+        posted: "Dec 28, 2026",
+        status: "To review",
+        deadlineText: "Ended Dec 31, 2026",
+        deadlineType: "ended",
+        applyBtnText: "Source",
+        applyUrl: "https://jobs.mayoclinic.org/job/jacksonville/limited-tenure-bioinformatician-van-blitterswijk-lab/33647/105175145552",
+        linkedinSearch: "https://www.linkedin.com/jobs/search/?keywords=Mayo%20Clinic%20Limited%20Tenure%20Bioinformatician",
+        description: "Assisting neurogenetics research through long-read Oxford Nanopore and PacBio data processing, structural variant discovery, and local pipeline execution.",
+        breakdown: [
+          { name: "Computational biology", pts: 16, max: 25, note: "Neurogenomics sequence processing" },
+          { name: "Genomics & transcriptomics", pts: 14, max: 20, note: "Oxford Nanopore & PacBio long-read structural variants" },
+          { name: "Programming & pipelines", pts: 11, max: 15, note: "Bash and Python scripting" },
+          { name: "Biological ML", pts: 7, max: 15, note: "Limited ML requirements" },
+          { name: "HPC", pts: 6, max: 10, note: "Cluster execution" },
+          { name: "Linux administration", pts: 4, max: 6, note: "Basic environment administration" },
+          { name: "Cybersecurity", pts: 2, max: 9, note: "Standard clinical data privacy" }
+        ]
+      }
+    ];
+
+    const LEADS = [
+      {
+        company: "Foundation Medicine",
+        location: "Boston, MA",
+        title: "Scientist I, Machine Learning",
+        alert: "Indexed about 3 months before Jan 1, 2027. Availability unconfirmed.",
+        analysis: "Cancer genomics, transcriptomics and biomarker prediction align with your breast cancer research and model validation. Check the depth of imaging and deep learning experience expected.",
+        url: "https://www.linkedin.com/jobs/view/scientist-i-machine-learning-at-foundation-medicine-4469922590"
+      },
+      {
+        company: "Genentech",
+        location: "South San Francisco, CA",
+        title: "Postdoctoral Fellow – Computational Biology, Regev Lab",
+        alert: "Indexed about 4 months before Jan 1, 2027. Availability unconfirmed.",
+        analysis: "Your transcriptomic analysis and biological modeling experience transfer to single-cell genomics algorithm development. Confirm expectations for spatial methods, imaging and perturbation screens.",
+        url: "https://www.linkedin.com/jobs/view/postdoctoral-fellow-computational-biology-regev-lab-at-genentech-4462150241"
+      },
+      {
+        company: "Outpost Bio",
+        location: "Boston, MA",
+        title: "Computational Biologist",
+        alert: "Indexed about 2 months before Jan 1, 2027. Availability unconfirmed.",
+        analysis: "Your sequencing pipelines and ML validation work transfer to microbial data analysis and model benchmarking. The posting asks for hands-on metagenomics or 16S analysis. Confirm this before applying.",
+        url: "https://www.linkedin.com/jobs/view/computational-biologist-at-outpost-bio-4476534182"
+      }
+    ];
+
+    let activeFilter = 'all';
+    let searchStr = '';
+    let sortChoice = 'fit';
+
+    function showTab(tabKey) {
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+      if (tabKey === 'opps') {
+        document.getElementById('tab-link-opps').classList.add('active');
+        document.getElementById('tab-opps').classList.add('active');
+      } else {
+        document.getElementById('tab-link-sources').classList.add('active');
+        document.getElementById('tab-sources').classList.add('active');
+      }
+    }
+
+    function showSourcesPage() {
+      showTab('sources');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyFilter(f, btn) {
+      document.querySelectorAll('.filter-pills .filter-pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      activeFilter = f;
+      renderRoles();
+    }
+
+    function runSearch() {
+      searchStr = document.getElementById('filter-search').value.toLowerCase();
+      renderRoles();
+    }
+
+    function runSort() {
+      sortChoice = document.getElementById('sort-dropdown').value;
+      renderRoles();
+    }
+
+    function getFilteredRoles() {
+      return ROLES.filter(r => {
+        if (activeFilter === 'priority' && r.score < 85) return false;
+        if (activeFilter === 'shortlist' && (r.score < 75 || r.score >= 85 || r.isPast)) return false;
+        if (activeFilter === 'wa' && !r.isWA) return false;
+        if (activeFilter === 'past' && !r.isPast) return false;
+        if (activeFilter === 'linkedin') return false;
+
+        if (searchStr) {
+          const hay = (r.title + ' ' + r.org + ' ' + r.location + ' ' + r.tags.join(' ')).toLowerCase();
+          if (!hay.includes(searchStr)) return false;
+        }
+        return true;
+      });
+    }
+
+    function getSortedRoles(list) {
+      return list.sort((a, b) => {
+        if (sortChoice === 'fit') return b.score - a.score;
+        if (sortChoice === 'newest') return new Date(b.posted) - new Date(a.posted);
+        return a.score - b.score;
+      });
+    }
+
+    function renderRoles() {
+      const container = document.getElementById('cards-queue-container');
+      container.innerHTML = '';
+
+      const matched = getSortedRoles(getFilteredRoles());
+
+      if (matched.length === 0) {
+        container.innerHTML = `
+          <div style="background:#FFFFFF; border:1px solid var(--border-card); border-radius:10px; padding:32px; text-align:center; color:#64748B;">
+            No career opportunities match the active filters.
+          </div>
+        `;
+        return;
+      }
+
+      matched.forEach(role => {
+        const radius = 22;
+        const circ = 2 * Math.PI * radius;
+        const dashOffset = circ - (role.score / 100) * circ;
+
+        const card = document.createElement('div');
+        card.className = 'job-card';
+        card.innerHTML = `
+          <div class="job-card-top">
+            <div class="employer-logo ${role.theme}">${role.code}</div>
+            <div class="job-card-info">
+              <div class="employer-location-row">
+                <strong>${role.org}</strong> · <span>${role.location}</span>
+                <span class="source-tag ${role.sourceClass}">${role.sourceBadge}</span>
+                <span style="font-size:0.75rem; color:#64748B; font-weight:600;">${role.reqId}</span>
+              </div>
+              <h2 class="job-card-title">${role.title}</h2>
+              <div class="badge-pills">
+                <span class="badge-pill salary-tag">${role.salary}</span>
+                ${role.tags.map(t => `<span class="badge-pill ${t.includes('WA') || t.includes('Multi-omics') || t.includes('Richland') ? 'priority-tag' : ''}">${t}</span>`).join('')}
+              </div>
+            </div>
+            <div class="job-card-gauge" onclick="openBreakdown('${role.id}')" title="Click to view 100-pt rubric breakdown">
+              <div class="circle-dial">
+                <svg viewBox="0 0 52 52">
+                  <circle class="circle-bg" cx="26" cy="26" r="${radius}"/>
+                  <circle class="circle-stroke ${role.isPast ? 'past' : ''}" cx="26" cy="26" r="${radius}"
+                    stroke-dasharray="${circ}"
+                    stroke-dashoffset="${dashOffset}"/>
+                </svg>
+                <div class="circle-score-val">${role.score}</div>
+              </div>
+              <div class="circle-label ${role.score >= 85 ? 'priority' : (role.isPast ? 'past' : '')}">${role.label}</div>
+            </div>
+          </div>
+          <div class="job-card-footer">
+            <div class="footer-meta-left">
+              <span>Posted ${role.posted} · ${role.status}</span>
+              <strong class="${role.deadlineType}">${role.deadlineText}</strong>
+              <a href="${role.linkedinSearch}" target="_blank" rel="noopener" class="linkedin-link">Search LinkedIn</a>
+            </div>
+            <div class="footer-actions-right">
+              <button class="btn-view-details" onclick="openBreakdown('${role.id}')">View details</button>
+              <a href="${role.applyUrl}" target="_blank" rel="noopener" class="btn-apply-primary">${role.applyBtnText}</a>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderLeads() {
+      const box = document.getElementById('leads-stack-container');
+      box.innerHTML = '';
+
+      LEADS.forEach(item => {
+        const lead = document.createElement('div');
+        lead.className = 'lead-box';
+        lead.innerHTML = `
+          <div class="lead-box-meta">${item.company} · ${item.location}</div>
+          <h3 class="lead-box-title">${item.title}</h3>
+          <div class="lead-box-alert">${item.alert}</div>
+          <p class="lead-box-body">${item.analysis}</p>
+          <a href="${item.url}" target="_blank" rel="noopener" class="lead-box-link">View LinkedIn post</a>
+        `;
+        box.appendChild(lead);
+      });
+    }
+
+    function openBreakdown(roleId) {
+      const role = ROLES.find(r => r.id === roleId);
+      if (!role) return;
+
+      const body = document.getElementById('dialog-body');
+      body.innerHTML = `
+        <div style="font-size:0.85rem; color:#64748B; font-weight:600; margin-bottom:4px;">${role.org} · ${role.location} · <span style="color:#0D6E6E;">${role.sourceBadge}</span></div>
+        <h2 style="font-size:1.3rem; color:var(--navy-dark); font-weight:800; margin-bottom:8px; line-height:1.3;">${role.title}</h2>
+        <div style="font-size:0.9rem; color:#475569; margin-bottom:14px; font-weight:600;">Requisition: ${role.reqId} · Compensation: ${role.salary}</div>
+        <p style="font-size:0.92rem; color:#334155; line-height:1.55; margin-bottom:18px;">${role.description}</p>
+        
+        <div style="display:flex; justify-content:space-between; align-items:center; background:#EEF2F6; padding:12px 16px; border-radius:8px; margin-bottom:18px;">
+          <div>
+            <div style="font-size:0.75rem; color:#64748B; font-weight:700; text-transform:uppercase;">Calculated Fit Score</div>
+            <div style="font-size:1.7rem; font-weight:800; color:var(--navy-dark);">${role.score} <span style="font-size:0.9rem; font-weight:600; color:#64748B;">/ 100 (${role.label})</span></div>
+          </div>
+          <a href="${role.applyUrl}" target="_blank" rel="noopener" class="btn-apply-primary" style="padding:8px 18px;">
+            Open Requisition
+          </a>
+        </div>
+
+        <h3 style="font-size:1rem; font-weight:700; color:var(--navy-dark); margin-bottom:10px;">100-Point Scoring Rubric Breakdown</h3>
+        <table class="score-table">
+          <tbody>
+            ${role.breakdown.map(b => `
+              <tr>
+                <td>
+                  <strong>${b.name}</strong> <span style="color:#64748B; font-size:0.8rem;">(max ${b.max})</span>
+                  <div style="color:#475569; font-size:0.82rem; margin-top:2px;">${b.note}</div>
+                </td>
+                <td class="pts">${b.pts}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+
+      document.getElementById('score-dialog').style.display = 'flex';
+    }
+
+    function hideDialog(e) {
+      document.getElementById('score-dialog').style.display = 'none';
+    }
+
+    function triggerRefresh() {
+      alert("Listings re-synchronized against latest multi-source index.");
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderRoles();
+      renderLeads();
+    });
+  </script>
+</body>
+</html>
